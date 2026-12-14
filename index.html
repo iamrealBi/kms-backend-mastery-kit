@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMS Backend Mastery Kit — Khóa Học A–Z (5 Video VieNeu Highlight + 19 Hình + 10 Thuật Toán)</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9;
+      --fg: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --teal: #0f766e; --teal-soft: #ccfbf1;
+      --blue: #1d4ed8; --blue-soft: #dbeafe;
+      --purple: #6d28d9; --purple-soft: #ede9fe;
+    }
+    body.dark {
+      --bg: #07111f; --surface: #0f1c30; --surface-2: #162640;
+      --fg: #f1f5f9; --muted: #94a3b8; --border: #253652;
+      --teal: #2dd4bf; --teal-soft: rgba(45,212,191,0.14);
+      --blue: #60a5fa; --blue-soft: rgba(96,165,250,0.14);
+      --purple: #c4b5fd; --purple-soft: rgba(167,139,250,0.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.62;
+    }
+    .layout { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      background: var(--surface); border-right: 1px solid var(--border); padding: 18px 14px;
+    }
+    .brand { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .brand strong { display: block; font-size: 1.05rem; color: var(--teal); }
+    .brand span { font-size: 0.78rem; color: var(--muted); }
+    .nav a {
+      display: block; text-decoration: none; color: var(--fg);
+      padding: 9px 10px; border-radius: 10px; margin-bottom: 6px;
+      border: 1px solid transparent; transition: all 0.15s;
+    }
+    .nav a:hover { background: var(--surface-2); border-color: var(--border); }
+    .nav a strong { display: block; font-size: 0.73rem; color: var(--teal); letter-spacing: 0.04em; }
+    .nav a span { font-size: 0.83rem; font-weight: 600; display: block; line-height: 1.35; }
+    .side-tools { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
+      padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; text-decoration: none; text-align: center;
+    }
+    .btn.primary { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    body.dark .btn.primary { color: #042f2e; }
+
+    main { max-width: 1040px; width: 100%; margin: 0 auto; padding: 26px 28px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+      color: #ffffff; border-radius: 20px; padding: 26px 28px; margin-bottom: 26px;
+      box-shadow: 0 12px 32px rgba(15,118,110,0.22);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.82rem; line-height: 1.25; }
+    .hero p { margin: 0 0 14px; opacity: 0.96; font-size: 0.97rem; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat strong { display: block; font-size: 1.18rem; }
+    .stat span { font-size: 0.76rem; opacity: 0.93; }
+
+    .ep { margin-bottom: 42px; scroll-margin-top: 18px; }
+    .ep-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--teal); }
+    .ep-pill { background: var(--teal-soft); color: var(--teal); font-weight: 800; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+    .ep-head h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; }
+
+    .vid-card {
+      background: var(--surface); border: 1.5px solid var(--teal); border-radius: 16px;
+      padding: 14px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.07);
+    }
+    .vid-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .vid-lbl { font-weight: 800; font-size: 0.96rem; color: var(--teal); flex: 1; min-width: 220px; }
+    .dl-mp4 {
+      font-size: 0.78rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+      padding: 5px 11px; border-radius: 999px; background: var(--teal-soft); color: var(--teal);
+      border: 1px solid var(--teal);
+    }
+    .vid-features {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .vid-features span {
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .vid-card video { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 12px; background: #040a14; display: block; }
+
+    .mobile-bar {
+      display: none; position: sticky; top: 0; z-index: 80;
+      background: var(--surface); border-bottom: 1.5px solid var(--teal);
+      padding: 8px 10px; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+    }
+    .mobile-bar a {
+      flex-shrink: 0; text-decoration: none; font-size: 0.8rem; font-weight: 800;
+      padding: 6px 11px; border-radius: 999px; background: var(--surface-2);
+      color: var(--fg); border: 1px solid var(--border);
+    }
+    .mobile-bar a.hi { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    body.dark .mobile-bar a.hi { color: #042f2e; }
+
+    .lesson {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(15,23,42,0.05);
+      page-break-inside: avoid;
+    }
+    .l-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .l-code { background: var(--blue-soft); color: var(--blue); font-weight: 800; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; }
+    .l-head h3 { margin: 0; font-size: 1.12rem; line-height: 1.35; }
+
+    .img-box {
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: #091324; margin-bottom: 14px; cursor: zoom-in;
+    }
+    .img-box img { width: 100%; display: block; }
+    .img-bar {
+      display: flex; justify-content: space-between; padding: 6px 12px;
+      font-size: 0.78rem; color: #94a3b8; background: #0d1729;
+    }
+    .img-bar .zoom { color: #2dd4bf; font-weight: 700; }
+
+    .tiers { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .tier { border-radius: 12px; padding: 12px 14px; font-size: 0.94rem; }
+    .tier p { margin: 0; }
+    .t-lbl { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .t1 { background: var(--teal-soft); border-left: 4px solid var(--teal); }
+    .t1 .t-lbl { color: var(--teal); }
+    .t2 { background: var(--blue-soft); border-left: 4px solid var(--blue); }
+    .t2 .t-lbl { color: var(--blue); }
+    .t3 { background: var(--purple-soft); border-left: 4px solid var(--purple); }
+    .t3 .t-lbl { color: var(--purple); }
+
+    code {
+      background: rgba(15,23,42,0.08); border: 1px solid var(--border);
+      border-radius: 5px; padding: 1px 5px; font-family: Consolas, monospace; font-size: 0.87em;
+    }
+    body.dark code { background: rgba(255,255,255,0.08); color: #5eead4; }
+
+    details.q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 10px; overflow: hidden;
+    }
+    details.q-card[open] { border-color: var(--teal); }
+    details.q-card summary {
+      padding: 13px 16px; font-weight: 700; cursor: pointer; font-size: 0.96rem;
+    }
+    .q-ans {
+      padding: 12px 16px 14px; border-top: 1px solid var(--border);
+      background: var(--surface-2); font-size: 0.93rem;
+    }
+
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(4,9,20,0.94); padding: 24px;
+      flex-direction: column; align-items: center; justify-content: center; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 10px; }
+    .lightbox span { color: #cbd5e1; margin-top: 10px; font-size: 0.9rem; }
+
+    @media (max-width: 900px) {
+      .mobile-bar { display: flex; }
+      .layout { grid-template-columns: 1fr; }
+      aside { display: none; }
+      .hero { padding: 18px 16px; border-radius: 16px; }
+      .hero h1 { font-size: 1.35rem; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      main { padding: 14px 12px 48px; }
+      .ep { scroll-margin-top: 58px; }
+      .ep-head h2 { font-size: 1.12rem; }
+      .lesson { padding: 14px 13px; }
+    }
+    @media print {
+      aside, .mobile-bar, .vid-card, .img-bar, .lightbox { display: none !important; }
+      .layout { display: block; }
+      main { max-width: 100%; padding: 0; }
+      .hero { box-shadow: none; }
+      .lesson { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; }
+      details.q-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="mobile-bar" aria-label="Chuyển tập nhanh">
+    <a class="hi" href="#ep1">▶ Tập 1</a>
+    <a href="#ep2">Tập 2</a>
+    <a href="#ep3">Tập 3</a>
+    <a href="#ep4">Tập 4</a>
+    <a href="#ep5">Tập 5</a>
+    <a href="#quiz">10 Quiz</a>
+    <a href="KMS_Backend_Mastery_Book.pdf" target="_blank">📖 PDF</a>
+  </nav>
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <strong>KMS Backend Mastery Kit</strong>
+        <span>Khóa học A–Z · VieNeu HD · Highlight &amp; Click Từng Bước</span>
+      </div>
+      <nav class="nav"><a href="#ep1"><strong>TẬP 1 · BẮT ĐẦU TỪ ĐÂY</strong><span>Luồng Chạy Thực Tế Từ A–Z Khi Claude Code Nhận Lệnh <code>/ship-backend</code></span></a><a href="#ep2"><strong>TẬP 2</strong><span>Bản Chất Cuộc Thi, Multi vs Single-Project, Lưu Ý Day-2 & Thuật Toán 1 (DAG)</span></a><a href="#ep3"><strong>TẬP 3</strong><span>Thuật Toán Backend (Phần 1): Pipeline, Bảo Mật Mật Mã, Chống Spam & Idempotency</span></a><a href="#ep4"><strong>TẬP 4</strong><span>Thuật Toán Backend (Phần 2): Concurrency 2 Lớp, Circuit Breaker, DFS Reflection & Async Queue</span></a><a href="#ep5"><strong>TẬP 5</strong><span>Hệ Thống Kiểm Chứng 5 Vòng, 65 Tiêu Chuẩn, Giới Hạn Thật & Cách Điều Phối AI</span></a><a href="#quiz"><strong>TỰ KIỂM TRA</strong><span>10 Câu Hỏi Luồng Chạy &amp; Thuật Toán</span></a></nav>
+      <div class="side-tools">
+        <button class="btn" id="theme-btn" type="button">🌙 Đổi nền Sáng / Tối</button>
+        <a class="btn primary" href="KMS_Backend_Mastery_Book.pdf" target="_blank">📖 Mở Sách PDF Minh Họa</a>
+      </div>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <h1>Khóa Học A–Z: Luồng Chạy Claude Code, Kiến Trúc &amp; 10 Thuật Toán Backend</h1>
+        <p>Phiên bản nâng cấp toàn diện bằng giọng đọc studio <strong>VieNeu CUDA</strong>: nói tới đâu khung hình <strong>phát sáng nổi bật</strong> tới đó, <strong>con trỏ di chuyển &amp; click chuột rõ ràng</strong>, kèm <strong>quả cầu dữ liệu chạy dọc mũi tên</strong> giúp bạn hiểu tường tận mọi đường đi nước bước từ lệnh <code>/ship-backend</code> tới từng phản hồi HTTP của <strong>KMS Backend Forge v2.0.0</strong>.</p>
+        <div class="hero-stats">
+          <div class="stat"><strong>5 Video VieNeu HD</strong><span>Highlight động + Click chuột 1080p</span></div>
+          <div class="stat"><strong>19 Hình Vẽ HD</strong><span>Trace A–Z + 10 thuật toán lõi</span></div>
+          <div class="stat"><strong>54 Bước Giảng</strong><span>Đầu vào → Đang chạy → Đầu ra</span></div>
+          <div class="stat"><strong>100% Offline</strong><span>Mở học ngay không cần mạng</span></div>
+        </div>
+      </div>
+
+      
+    <section class="ep" id="ep1">
+      <div class="ep-head">
+        <span class="ep-pill">TẬP 1 · BẮT ĐẦU TỪ ĐÂY</span>
+        <h2>Luồng Chạy Thực Tế Từ A–Z Khi Claude Code Nhận Lệnh <code>/ship-backend</code></h2>
+      </div>
+      <div class="vid-card">
+        <div class="vid-top">
+          <div class="vid-lbl">🎙 Video VieNeu HD Tập 1 (4p46s) — Theo dấu từng click: Gõ <code>/ship-backend</code> → 2 Cổng Duyệt → CLI Python → Request <code>POST /api/v1/orders</code> chạy qua 10 trạm vào SQLite → HTTP 201 & Dashboard</div>
+          <a class="dl-mp4" href="videos/01_Luong_Chay_Thuc_Te_Khi_Claude_Nhan_Yeu_Cau.mp4" download>⬇️ Tải MP4</a>
+        </div>
+        <div class="vid-features">
+          <span>✨ Phát sáng &amp; Highlight đúng phần đang giảng</span>
+          <span>🖱 Con trỏ di chuyển &amp; Click chuột trực quan</span>
+          <span>⚡ Quả cầu dữ liệu chạy dọc mũi tên luồng đi</span>
+          <span>🎙 Giọng studio VieNeu CUDA (Minh Quân · 48kHz)</span>
+        </div>
+        <video controls playsinline webkit-playsinline preload="metadata" poster="images/fig00a_claude_receive_command.png">
+          <source src="videos/01_Luong_Chay_Thuc_Te_Khi_Claude_Nhan_Yeu_Cau.mp4" type="video/mp4" />
+          Trình duyệt không hỗ trợ phát video trực tiếp — hãy mở thẳng file videos/01_Luong_Chay_Thuc_Te_Khi_Claude_Nhan_Yeu_Cau.mp4.
+        </video>
+      </div>
+      
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 1.1 · TRACE GIAI ĐOẠN 1</span><h3>Khi bạn gõ <code>/ship-backend</code>, Claude đọc file nào đầu tiên và xuất ra <code>request.json</code> ra sao?</h3></div>
+          <div class="img-box" data-cap="Bài 1.1 · TRACE GIAI ĐOẠN 1: Khi bạn gõ /ship-backend, Claude đọc file nào đầu tiên và xuất ra request.json ra sao?">
+            <img src="images/fig00a_claude_receive_command.png" alt="Khi bạn gõ /ship-backend, Claude đọc file nào đầu tiên và xuất ra request.json ra sao?" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Giống quy trình nhận đơn hàng chuyên nghiệp: nhân viên tiếp tân (Claude Code) mở sổ tay quy trình (<code>ship-backend.md</code>) và nội quy công ty (<code>CLAUDE.md</code>), sau đó dùng máy nhập liệu chuẩn (<code>from-choices</code>) đổi phiếu tích chọn Excel thành một bản <strong>Hợp đồng yêu cầu rõ ràng</strong> (<code>request.json</code>).</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Luồng chạy chính xác:</strong> <code>User Prompt</code> → <code>.claude/commands/ship-backend.md</code> (nạp kịch bản 5 stage) → <code>CLAUDE.md</code> (luật sắt: cấm tự bịa capability, cấm bỏ 2 cổng duyệt) → <code>.claude/skills/discover-requirements/SKILL.md</code> → chạy CLI <code>python -m src.kmsforge from-choices --choices choices.json --output request.json</code> → sinh tệp <code>request.json</code> chứa <code>stack</code>, <code>fields</code>, <code>required_capabilities</code> và hợp đồng nghiệm thu <code>acceptance</code> (<code>AC-001..004</code>).</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>.claude/commands/ship-backend.md</code> · <code>CLAUDE.md</code> · <code>src/kmsforge/__main__.py</code> · <code>src/kmsforge/choices.py</code>.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 1.2 · TRACE GIAI ĐOẠN 2–3</span><h3>Hai Cổng Duyệt Bắt Buộc (Gate 1 & Gate 2), Lệnh <code>plan</code> và Lệnh <code>generate</code> Xác Định 100%</h3></div>
+          <div class="img-box" data-cap="Bài 1.2 · TRACE GIAI ĐOẠN 2–3: Hai Cổng Duyệt Bắt Buộc (Gate 1 & Gate 2), Lệnh plan và Lệnh generate Xác Định 100%">
+            <img src="images/fig00b_gates_plan_generate.png" alt="Hai Cổng Duyệt Bắt Buộc (Gate 1 & Gate 2), Lệnh plan và Lệnh generate Xác Định 100%" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Trước khi đổ bê tông, kiến trúc sư dừng 2 lần xin khách hàng ký nháy: <strong>Lần 1</strong> chốt danh sách phòng (<code>approve requirements</code>), <strong>Lần 2</strong> chốt bản vẽ kỹ thuật không xung đột (<code>approve architecture</code>). Ký xong mới bấm máy lắp ghép 19 mảnh LEGO sạch sẽ!</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Gate 1</strong> dừng ngay sau <code>request.json</code>. Khi bạn duyệt, Stage 2 chạy <code>python -m src.kmsforge plan --request request.json</code> đọc 21 <code>manifest.json</code> (DAG Closure + Negation Stripping + 2-Way Conflicts → sai trả exit code <code>1</code>). <strong>Gate 2</strong> dừng cho bạn duyệt bản vẽ JSON. Duyệt xong, Stage 3 chạy <code>python -m src.kmsforge generate</code> (Kahn's Topological Sort + <code>generators/dotnet.py</code> + ép xuống dòng <code>LF</code>) → cùng input chạy 100 lần đều cho <strong>SHA-256 giống hệt 100%</strong>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>src/kmsforge/planner.py</code> · <code>src/kmsforge/generators/dotnet.py</code> · <code>packs/capabilities/*/manifest.json</code>.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 1.3 · TRACE RUNTIME & STAGE 4–5</span><h3>Khi <code>verify</code> chạy thật: 1 Request <code>POST /api/v1/orders</code> chạy qua đâu vào SQLite và trả về gì?</h3></div>
+          <div class="img-box" data-cap="Bài 1.3 · TRACE RUNTIME & STAGE 4–5: Khi verify chạy thật: 1 Request POST /api/v1/orders chạy qua đâu vào SQLite và trả về gì?">
+            <img src="images/fig00c_live_request_to_sqlite_response.png" alt="Khi verify chạy thật: 1 Request POST /api/v1/orders chạy qua đâu vào SQLite và trả về gì?" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Để chắc chắn nhà xây xong ở được thật, đội nghiệm thu (<code>verify</code>) không nhìn bản vẽ mà mở điện nước và gửi thử một đơn hàng thật chạy từ cổng an ninh → quầy kiểm tra → phòng xử lý → kho lưu trữ SQLite → nhận hóa đơn trả về, rồi đóng dấu xanh lên bảng tổng kết.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Hành trình 1 HTTP Request sống:</strong> <code>POST /api/v1/orders</code> (kèm <code>X-Api-Key</code>, <code>X-Tenant-Id</code>, <code>Idempotency-Key</code>) → <code>Program.cs</code> (10 trạm Middleware theo đúng thứ tự bảo mật) → <code>OrderEndpoints.cs</code> gọi <code>OrderValidator.Validate()</code> (sai trả ngay <code>400 RFC 9457</code>) → <code>OrderService.CreateAsync()</code> (mở OTel Span, map <code>OrderEntity</code> Version 1) → <code>SqliteOrderRepository</code> chạy <code>INSERT</code> xuống SQLite + ghi <code>AuditLogStore</code> → trả <strong><code>HTTP 201 Created</code> + <code>ETag: "v1"</code> + <code>ApiEnvelope</code></strong>! Cuối cùng Stage 5 chạy <code>audit-standard</code> + <code>render-dashboard</code> xuất <code>review-dashboard.html</code>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>Program.cs</code> · <code>OrderEndpoints.cs</code> · <code>OrderService.cs</code> · <code>SqliteOrderRepository.cs</code> · <code>src/kmsforge/verifier.py</code>.</p></div>
+          </div>
+        </article>
+    </section>
+    <section class="ep" id="ep2">
+      <div class="ep-head">
+        <span class="ep-pill">TẬP 2</span>
+        <h2>Bản Chất Cuộc Thi, Multi vs Single-Project, Lưu Ý Day-2 & Thuật Toán 1 (DAG)</h2>
+      </div>
+      <div class="vid-card">
+        <div class="vid-top">
+          <div class="vid-lbl">🎙 Video VieNeu HD Tập 2 (2p54s) — Gốc rễ cuộc thi, Multi vs Single-Project, quy tắc Day-2 & Thuật toán 1 (DAG + Negation Regex)</div>
+          <a class="dl-mp4" href="videos/02_Cuoc_Thi_Kien_Truc_Multi_Vs_Single_Va_Thuat_Toan_DAG.mp4" download>⬇️ Tải MP4</a>
+        </div>
+        <div class="vid-features">
+          <span>✨ Phát sáng &amp; Highlight đúng phần đang giảng</span>
+          <span>🖱 Con trỏ di chuyển &amp; Click chuột trực quan</span>
+          <span>⚡ Quả cầu dữ liệu chạy dọc mũi tên luồng đi</span>
+          <span>🎙 Giọng studio VieNeu CUDA (Minh Quân · 48kHz)</span>
+        </div>
+        <video controls playsinline webkit-playsinline preload="metadata" poster="images/fig01_contest_2_pillars.png">
+          <source src="videos/02_Cuoc_Thi_Kien_Truc_Multi_Vs_Single_Va_Thuat_Toan_DAG.mp4" type="video/mp4" />
+          Trình duyệt không hỗ trợ phát video trực tiếp — hãy mở thẳng file videos/02_Cuoc_Thi_Kien_Truc_Multi_Vs_Single_Va_Thuat_Toan_DAG.mp4.
+        </video>
+      </div>
+      
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 2.1</span><h3>Bản chất cuộc thi 'Build with AI, Ship Right' (Anh Chung & Anh Tâm Lê)</h3></div>
+          <div class="img-box" data-cap="Bài 2.1: Bản chất cuộc thi 'Build with AI, Ship Right' (Anh Chung & Anh Tâm Lê)">
+            <img src="images/fig01_contest_2_pillars.png" alt="Bản chất cuộc thi 'Build with AI, Ship Right' (Anh Chung & Anh Tâm Lê)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Giống như khi nhận dự án khách hàng: trước khi xây phải có <strong>Phiếu chốt yêu cầu</strong> (Sheet 1 Excel) và <strong>Biên bản tiêu chí nghiệm thu</strong> (Sheet 2 gồm 65 mục). Nếu chỉ nhắn chat tự do cho AI code thì mỗi lần ra một kiểu và rất khó kiểm chứng.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Non-determinism (Tính bất định của LLM)</strong> là rủi ro lớn nhất khi khởi tạo hệ thống sản xuất: cùng 1 prompt nhưng nhiệt độ sinh token tạo ra kiến trúc, package version và lỗi bảo mật khác nhau. Giải pháp kỹ thuật đúng là tách rõ <em>Specification Contract</em> (đặc tả chuẩn hóa) khỏi <em>Verification Gate</em> (cổng kiểm định thực thi độc lập).</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p>Toàn bộ 65 tiêu chuẩn từ <code>backend_scaffolding_standard.xlsx</code> được số hóa khớp 65/65 vào <code>packs/standards/backend-scaffolding-standard.json</code>, kèm lệnh <code>from-choices</code> biên dịch thẳng Sheet 1 Excel.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 2.2</span><h3>So sánh Multi-Project (.sln) của anh Tâm vs Single-Project + ArchitectureTests</h3></div>
+          <div class="img-box" data-cap="Bài 2.2: So sánh Multi-Project (.sln) của anh Tâm vs Single-Project + ArchitectureTests">
+            <img src="images/fig02_multi_vs_single_project.png" alt="So sánh Multi-Project (.sln) của anh Tâm vs Single-Project + ArchitectureTests" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Multi-project giống xây <strong>4 căn nhà xây tường riêng</strong> nối bằng đường 1 chiều; Single-project giống xây <strong>1 tòa nhà chia 4 phòng rõ ràng</strong> rồi đặt camera bảo vệ tự động báo động nếu ai đem đồ kho vào phòng lõi.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Compile-time Boundary vs Test-time Boundary:</strong> Trong .NET, tách nhiều <code>.csproj</code> ngăn vi phạm tham chiếu ngay lúc biên dịch (mạnh cho hệ thống nhiều team, nhiều service chia sẻ thư viện chung). Đổi lại với 21 tổ hợp capability động, gom 1 <code>.csproj</code> giúp giảm chi phí <code>dotnet restore</code> / <code>docker build</code>, còn <code>ArchitectureTests.cs</code> khóa chặt luật <em>Dependency Inversion</em> lúc chạy <code>dotnet test</code>.<br><strong>Lưu ý Day-1 vs Day-2:</strong> <code>kmsforge generate</code> hiện ghi đè file khung (stateless), nên sang Day-2 thêm tính năng mới tuyệt đối <strong>không chạy lại <code>generate</code> đè lên</strong> — chỉ viết tiếp trên khung sạch rồi chạy <code>dotnet test</code> và <code>verify</code>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p>Ghi rõ thành ADR trong <code>docs/architecture.md</code>; bộ demo anh Tâm mạnh hơn ở luồng Day-2 (<code>/build-feature</code>) và <code>install.py</code> giữ file đã sửa tay, còn bài em bổ sung mạnh ở Day-1 xác định đa stack và cổng <code>verify</code>.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 2.3</span><h3>Kiến trúc 2 Lớp: Claude Code Điều Phối + Bộ Máy Xác Định Python</h3></div>
+          <div class="img-box" data-cap="Bài 2.3: Kiến trúc 2 Lớp: Claude Code Điều Phối + Bộ Máy Xác Định Python">
+            <img src="images/fig03_two_layer_engine.png" alt="Kiến trúc 2 Lớp: Claude Code Điều Phối + Bộ Máy Xác Định Python" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Tách rõ 2 vai: <strong>Tư vấn viên AI (Claude Code)</strong> nói chuyện với khách hàng và dừng lại xin ký duyệt 2 lần (duyệt yêu cầu → duyệt bản vẽ); <strong>Nhà máy lắp ráp (Python)</strong> ghép chính xác 21 khối có sẵn rồi cho máy tự chạy nghiệm thu.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Hybrid Neuro-Symbolic Architecture:</strong> LLM làm phần hiểu ngôn ngữ tự nhiên không có cấu trúc, còn engine xác định (Python stdlib, 0 external deps) đảm bảo <strong>idempotent &amp; deterministic code generation</strong> (chuẩn hóa xuống dòng LF <code>\n</code> → SHA-256 giống nhau 100% giữa Windows/Linux/macOS). Chủ động dùng CLI cục bộ thay vì dựng MCP server ngoài để đạt <strong>Zero-Setup Offline</strong>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>.claude/commands/ship-backend.md</code> + 5 <code>SKILL.md</code> khóa cứng 2 cổng <code>approve requirements</code> và <code>approve architecture</code>; lõi nằm trong <code>src/kmsforge/</code>.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 2.4 · THUẬT TOÁN 1</span><h3>Đồ thị Phụ thuộc (DAG), Xung đột 2 chiều & Lọc Mệnh Đề Phủ Định (<code>planner.py</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 2.4 · THUẬT TOÁN 1: Đồ thị Phụ thuộc (DAG), Xung đột 2 chiều & Lọc Mệnh Đề Phủ Định (planner.py)">
+            <img src="images/fig04_alg01_dag_negation_planner.png" alt="Đồ thị Phụ thuộc (DAG), Xung đột 2 chiều & Lọc Mệnh Đề Phủ Định (planner.py)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Giống quy tắc chọn cấu hình trên form: tick tính năng <em>Chống bấm trùng</em> thì máy tự tick kèm <em>REST API</em>; nếu lỡ tick cả 2 kho dữ liệu đá nhau thì báo lỗi chặn ngay; và khi khách viết <em>'nhớ bỏ PostgreSQL đi'</em> thì máy hiểu là KHÔNG chọn chứ không bật nhầm.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>1. Transitive Dependency Closure (Fixed-Point Loop):</strong> Lặp trên tập capabilities đã chọn, kéo toàn bộ <code>requires</code> cho tới khi kích thước tập không đổi; kiểm tra đối xứng đồ thị xung đột <code>conflicts</code> (A↔B) và tập hỗ trợ của Stack → vi phạm là <strong>Fail-Closed</strong> (exit code 1).<br><strong>2. Word-Boundary Regex (<code>\b</code>) &amp; Negation Stripping:</strong> Trước khi khớp từ khóa, chạy 2 tầng regex (<code>_CLAUSE_NEGATION_RE</code> dừng trước động từ khẳng định <code>use/keep/prefer</code> và <code>_NO_TERM_RE</code> gom danh sách <code>no A, B, and C</code>) để xóa sạch vế phủ định; sau đó mới khớp từ khóa theo <code>\b</code> tránh dương tính giả như <code>records</code>→<code>rds</code> hay <code>settlements</code>→<code>ttl</code>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>src/kmsforge/planner.py</code> + <code>packs/capabilities/*/manifest.json</code> (được khóa bởi unit tests <code>test_word_boundary_prevents_false_positive_substrings</code> &amp; <code>test_negated_clauses_do_not_activate_omitted_capabilities</code>).</p></div>
+          </div>
+        </article>
+    </section>
+    <section class="ep" id="ep3">
+      <div class="ep-head">
+        <span class="ep-pill">TẬP 3</span>
+        <h2>Thuật Toán Backend (Phần 1): Pipeline, Bảo Mật Mật Mã, Chống Spam & Idempotency</h2>
+      </div>
+      <div class="vid-card">
+        <div class="vid-top">
+          <div class="vid-lbl">🎙 Video VieNeu HD Tập 3 (4p05s) — 4 thuật toán bảo vệ cửa ngõ API: Middleware Pipeline, Timing Attack, Rate Limiting & Idempotency</div>
+          <a class="dl-mp4" href="videos/03_Thuat_Toan_Backend_P1_Pipeline_TimingAttack_RateLimit_Idempotency.mp4" download>⬇️ Tải MP4</a>
+        </div>
+        <div class="vid-features">
+          <span>✨ Phát sáng &amp; Highlight đúng phần đang giảng</span>
+          <span>🖱 Con trỏ di chuyển &amp; Click chuột trực quan</span>
+          <span>⚡ Quả cầu dữ liệu chạy dọc mũi tên luồng đi</span>
+          <span>🎙 Giọng studio VieNeu CUDA (Minh Quân · 48kHz)</span>
+        </div>
+        <video controls playsinline webkit-playsinline preload="metadata" poster="images/fig05_alg02_middleware_pipeline.png">
+          <source src="videos/03_Thuat_Toan_Backend_P1_Pipeline_TimingAttack_RateLimit_Idempotency.mp4" type="video/mp4" />
+          Trình duyệt không hỗ trợ phát video trực tiếp — hãy mở thẳng file videos/03_Thuat_Toan_Backend_P1_Pipeline_TimingAttack_RateLimit_Idempotency.mp4.
+        </video>
+      </div>
+      
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 3.1 · THUẬT TOÁN 2</span><h3>Chuỗi Middleware Pipeline — Chain of Responsibility (<code>Program.cs</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 3.1 · THUẬT TOÁN 2: Chuỗi Middleware Pipeline — Chain of Responsibility (Program.cs)">
+            <img src="images/fig05_alg02_middleware_pipeline.png" alt="Chuỗi Middleware Pipeline — Chain of Responsibility (Program.cs)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Là một <strong>Workflow 10 trạm gác</strong> đi từ trên xuống dưới. Yêu cầu nào hợp lệ mới đi qua trạm kế tiếp; vi phạm ở trạm nào bị chặn trả lỗi ngay ở trạm đó, không làm phiền Database phía sau.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Chain of Responsibility Pattern + Short-Circuiting:</strong> Mỗi middleware nhận <code>HttpContext</code> và delegate <code>RequestDelegate next</code>. Thứ tự đăng ký mang tính sống còn về bảo mật:<br>• <code>CorrelationId</code> đứng số 1 để mọi lỗi từ trạm 4–10 đều mang <code>correlationId</code>.<br>• <code>ApiKeyAuth</code> đứng <strong>TRƯỚC</strong> <code>RateLimiter</code> để chặn kẻ lạ sớm (401) và cấp danh tính <code>HttpContext.User</code> cho RateLimiter phân vùng.<br>• <code>TenantResolution</code> đứng <strong>TRƯỚC</strong> <code>Idempotency</code> để khóa chống trùng tách riêng theo từng Tenant.<br>• Mọi lỗi ở cả 6 middleware đều trả đồng nhất chuẩn <strong>RFC 9457</strong> (<code>Content-Type: application/problem+json</code>).</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>examples/orders-enterprise/generated/Program.cs</code> (dòng 32–69) + <code>GlobalExceptionHandler.cs</code>.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 3.2 · THUẬT TOÁN 3</span><h3>Chống Timing Attack bằng So sánh Hằng Thời Gian (<code>FixedTimeEquals</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 3.2 · THUẬT TOÁN 3: Chống Timing Attack bằng So sánh Hằng Thời Gian (FixedTimeEquals)">
+            <img src="images/fig06_alg03_timing_attack_constant_time.png" alt="Chống Timing Attack bằng So sánh Hằng Thời Gian (FixedTimeEquals)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>So sánh mật khẩu bình thường giống ổ khóa kêu 'tách' ở từng chốt số — kẻ trộm lắng nghe tiếng 'tách' lâu hay mau để dò từng số một. So sánh hằng thời gian luôn kiểm tra hết mọi chốt với thời gian y hệt nhau nên không lộ manh mối.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Side-Channel Timing Attack &amp; O(n) Constant-Time XOR:</strong> Toán tử <code>==</code> dừng sớm (short-circuit) ngay byte đầu tiên khác nhau → độ trễ tỷ lệ thuận với số ký tự đoán đúng tiền tố, giảm không gian tìm kiếm từ <code>O(k^n)</code> xuống <code>O(k·n)</code>! Thuật toán <code>CryptographicOperations.FixedTimeEquals(a, b)</code> duyệt đủ <code>n</code> byte bằng phép tích lũy <code>diff |= a[i] ^ b[i]</code> rồi mới trả <code>diff == 0</code> → thời gian chạy bất biến.<br><strong>Server-Side Role Mapping (SEC-02):</strong> Bỏ hoàn toàn việc đọc header <code>X-Api-Role</code> của client; server tự map <code>KMS_API_KEY → admin</code> và <code>KMS_READER_API_KEY → reader</code>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>Api/Middleware/ApiKeyAuthMiddleware.cs</code> (được test sống đủ 3 trường hợp <code>401</code> / <code>403</code> / <code>200</code> trong <code>verifier.py</code>).</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 3.3 · THUẬT TOÁN 4</span><h3>Fixed Window Rate Limiting & Bài Học Partition Key (<code>UseRateLimiter</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 3.3 · THUẬT TOÁN 4: Fixed Window Rate Limiting & Bài Học Partition Key (UseRateLimiter)">
+            <img src="images/fig07_alg04_rate_limiting_fixed_window.png" alt="Fixed Window Rate Limiting & Bài Học Partition Key (UseRateLimiter)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Quầy phát phiếu giới hạn mỗi người tối đa 5 phiếu trong 1 phút. Hồi đầu cho khách tự viết tên lên thẻ (<code>X-Client-Id</code>) nên ai ăn chặn cứ đổi tên là lách được; nay phải kiểm tra bằng tài khoản thật hoặc địa chỉ IP thật.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Fixed Window Counter — O(1) Time, O(1) Space/Partition:</strong> Mỗi phân vùng giữ 1 bộ đếm nguyên trong khung 60 giây (<code>QueueLimit = 0</code> để từ chối nhanh thay vì chất đống request làm nghẽn thread pool). Khi chạm trần, callback <code>OnRejected</code> trả HTTP <code>429 Too Many Requests</code> + header <code>Retry-After: 60</code> + body <code>application/problem+json</code>.<br><strong>Trade-off kỹ thuật:</strong> Fixed Window đơn giản và cực nhanh nhưng lý thuyết có hiện tượng <em>boundary burst</em> ở ranh giới giữa 2 phút; khi scale lớn có thể đổi sang <em>Sliding Window</em> hoặc <em>Token Bucket</em> trên Redis.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>Api/DependencyInjection.cs</code> (API-11) — đã vá lỗ hổng bypass <code>X-Client-Id</code> ở Step 22.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 3.4 · THUẬT TOÁN 5</span><h3>Idempotency State Machine + <code>SHA-256</code> Body Hash + Bounded FIFO Eviction</h3></div>
+          <div class="img-box" data-cap="Bài 3.4 · THUẬT TOÁN 5: Idempotency State Machine + SHA-256 Body Hash + Bounded FIFO Eviction">
+            <img src="images/fig08_alg05_idempotency_fsm_fifo.png" alt="Idempotency State Machine + SHA-256 Body Hash + Bounded FIFO Eviction" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Chống tình trạng mạng lag khách bấm 'Chuyển tiền' 2 lần bị trừ 2 lần — đồng thời chặn kẻ gian giữ mã giao dịch cũ nhưng lén sửa số tiền, và chỉ giữ 1.000 lượt gần nhất để bộ nhớ không bao giờ bị tràn.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Composite Key + Finite State Machine + O(1) Bounded FIFO:</strong><br>• Khóa cache = <code>{TenantId}:{Method}:{Path}:{IdempotencyKey}</code>; băm body bằng <strong>SHA-256</strong>.<br>• 3 trạng thái: (1) <code>IN_FLIGHT</code> (2 request song song cùng lúc) → <code>409 Conflict</code>; (2) <code>COMPLETED</code> + hash khớp → replay response cũ kèm <code>X-Idempotent-Replay: true</code>; (3) <code>COMPLETED</code> + hash lệch → <code>422 Unprocessable</code>.<br>• <strong>Chỉ cache khi <code>StatusCode &lt; 400</code></strong> (tránh đóng băng lỗi validation 400 hay lỗi mạng 500).<br>• Chống OOM (rò rỉ RAM): kết hợp <code>ConcurrentDictionary</code> + <code>ConcurrentQueue</code> giới hạn <code>MaxEntries = 1000</code>, vòng lặp <code>EvictIfNeeded()</code> an toàn đa luồng đẩy mục cũ nhất ra (đã test nạp 1.010 key liên tiếp!).</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>Api/Middleware/IdempotencyMiddleware.cs</code> (API-10) + test <code>409</code> &amp; 1.010-key eviction trong <code>ServiceTests.cs</code>.</p></div>
+          </div>
+        </article>
+    </section>
+    <section class="ep" id="ep4">
+      <div class="ep-head">
+        <span class="ep-pill">TẬP 4</span>
+        <h2>Thuật Toán Backend (Phần 2): Concurrency 2 Lớp, Circuit Breaker, DFS Reflection & Async Queue</h2>
+      </div>
+      <div class="vid-card">
+        <div class="vid-top">
+          <div class="vid-lbl">🎙 Video VieNeu HD Tập 4 (3p54s) — 5 thuật toán kinh điển: Optimistic Concurrency, Circuit Breaker + DI Lifetime, Type-Graph DFS, Channels & Kahn's Sort</div>
+          <a class="dl-mp4" href="videos/04_Thuat_Toan_Backend_P2_Concurrency_CircuitBreaker_DFS_Channels_Kahn.mp4" download>⬇️ Tải MP4</a>
+        </div>
+        <div class="vid-features">
+          <span>✨ Phát sáng &amp; Highlight đúng phần đang giảng</span>
+          <span>🖱 Con trỏ di chuyển &amp; Click chuột trực quan</span>
+          <span>⚡ Quả cầu dữ liệu chạy dọc mũi tên luồng đi</span>
+          <span>🎙 Giọng studio VieNeu CUDA (Minh Quân · 48kHz)</span>
+        </div>
+        <video controls playsinline webkit-playsinline preload="metadata" poster="images/fig09_alg06_optimistic_concurrency_etag.png">
+          <source src="videos/04_Thuat_Toan_Backend_P2_Concurrency_CircuitBreaker_DFS_Channels_Kahn.mp4" type="video/mp4" />
+          Trình duyệt không hỗ trợ phát video trực tiếp — hãy mở thẳng file videos/04_Thuat_Toan_Backend_P2_Concurrency_CircuitBreaker_DFS_Channels_Kahn.mp4.
+        </video>
+      </div>
+      
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 4.1 · THUẬT TOÁN 6</span><h3>Optimistic Concurrency Control (<code>ETag</code> + EF Core <code>IsConcurrencyToken</code> → <code>412</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 4.1 · THUẬT TOÁN 6: Optimistic Concurrency Control (ETag + EF Core IsConcurrencyToken → 412)">
+            <img src="images/fig09_alg06_optimistic_concurrency_etag.png" alt="Optimistic Concurrency Control (ETag + EF Core IsConcurrencyToken → 412)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Alice và Bob cùng mở 1 đơn hàng bản <code>v1</code>. Alice bấm lưu trước lên <code>v2</code>. Bob lát sau (hoặc thậm chí đúng cùng 1 mili-giây!) bấm lưu từ bản <code>v1</code> cũ → hệ thống chặn lại báo <code>412</code> chứ không đè mất công của Alice.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Optimistic vs Pessimistic Locking &amp; Atomic SQL Compare-And-Swap:</strong> Thay vì khóa cứng dòng/bảng database gây nghẽn (Pessimistic), Khóa Lạc Quan dùng cột <code>Version</code> tăng dần:<br>• <strong>Lớp 1 (HTTP / Service):</strong> Kiểm tra header <code>If-Match: "v1"</code> so với <code>entity.Version</code>.<br>• <strong>Lớp 2 (Database Atomic CAS):</strong> EF Core đánh dấu <code>.IsConcurrencyToken()</code> trên <code>Version</code>, tự sinh SQL <code>UPDATE Orders SET ..., Version = 2 WHERE Id = @id AND Version = 1</code>. Nếu 2 request đến cùng 1 mili-giây, request sau cập nhật <strong>0 dòng</strong> → EF ném <code>DbUpdateConcurrencyException</code> → Repository đổi thành <code>ConcurrencyConflictException</code> → API trả <strong><code>412 PRECONDITION_FAILED</code></strong> chuẩn RFC 9457 (không văng <code>500</code>!).</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>Infrastructure/AppDbContext.cs</code>, <code>SqliteOrderRepository.cs</code>, <code>OrderService.cs</code> (API-15).</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 4.2 · THUẬT TOÁN 7</span><h3>Circuit Breaker FSM & Bài Học DI Lifetime (<code>Transient</code> vs <code>Singleton</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 4.2 · THUẬT TOÁN 7: Circuit Breaker FSM & Bài Học DI Lifetime (Transient vs Singleton)">
+            <img src="images/fig10_alg07_circuit_breaker_singleton.png" alt="Circuit Breaker FSM & Bài Học DI Lifetime (Transient vs Singleton)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Giống aptomat (cầu dao) chung của cả tòa nhà: thiết bị đối tác bên ngoài chập cháy 3 lần liên tiếp là cầu dao tự nhảy ngắt 30 giây để nhà mình không cháy lan. Quan trọng là phải dùng <strong>1 cầu dao chung</strong> chứ không phải mỗi khách vào lại lắp 1 cầu dao mới!</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Finite State Machine (Closed → Open 30s → Reset) &amp; .NET Dependency Injection Lifetimes:</strong><br>• Khi gọi API ngoài: đặt <code>CancellationTokenSource.CancelAfter(timeout)</code> + thử lại 1 lần khi 503/lỗi mạng + truyền tiếp <code>X-Correlation-Id</code> (<code>OBS-02</code>).<br>• <strong>Lỗi kinh điển về DI Lifetime (đã sửa ở Step 22):</strong> Trong .NET, <code>AddHttpClient&lt;T&gt;()</code> đăng ký vòng đời <strong>Transient</strong> (tạo mới mỗi request). Lưu biến <code>_consecutiveFailures</code> trong class đó sẽ reset về 0 liên tục! Tách trạng thái sang <code>ExternalGatewayCircuitState</code> đăng ký <strong>Singleton</strong> dùng <code>lock</code> bảo vệ đa luồng giúp trạng thái cầu dao giữ đúng xuyên suốt mọi request.<br>• <strong>Nhớ 3 vòng đời DI trong .NET:</strong> <code>Transient</code> (mới mỗi lần tiêm) · <code>Scoped</code> (1 bản/HTTP request: <code>DbContext</code>, <code>ITenantProvider</code>) · <code>Singleton</code> (1 bản toàn app: <code>CircuitState</code>, <code>JobQueue</code>).</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>Infrastructure/External/ExternalGatewayCircuitState.cs</code> &amp; <code>ResilientExternalGatewayClient.cs</code> (INT-03).</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 4.3 · THUẬT TOÁN 8</span><h3>Recursive Type-Graph DFS bằng Reflection (<code>ArchitectureTests.cs</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 4.3 · THUẬT TOÁN 8: Recursive Type-Graph DFS bằng Reflection (ArchitectureTests.cs)">
+            <img src="images/fig11_alg08_reflection_dfs_architecture_tests.png" alt="Recursive Type-Graph DFS bằng Reflection (ArchitectureTests.cs)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Là anh bảo vệ cầm máy quét X-quang soi vào tận từng ngóc ngách bên trong phòng Lõi nghiệp vụ (<code>Domain</code> &amp; <code>Application</code>) — dù ai giấu đồ của phòng Database sâu trong nhiều lớp hộp vẫn bị máy quét tóm gọn.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Depth-First Search (DFS) trên Đồ Thị Kiểu .NET Reflection:</strong> Để giữ Clean Architecture trong 1 Single-Project, <code>ArchitectureTests</code> lọc mọi <code>Type</code> trong namespace <code>Domain*</code> và <code>Application*</code> (gồm cả sub-namespace như <code>Application.Diagnostics</code>), thu thập 6 nguồn tham chiếu (BaseType, Interfaces, Properties, Fields, Constructors, Methods), rồi chạy hàm đệ quy <strong><code>ExpandTypeGraph(Type? root)</code></strong> bóc sâu toàn bộ <code>GetElementType()</code> (mảng/con trỏ) và <code>GetGenericArguments()</code> (ví dụ <code>Task&lt;List&lt;DbContext&gt;&gt;</code> → <code>Task</code>, <code>List</code>, <code>DbContext</code>). Bất kỳ kiểu nào có namespace bắt đầu bằng <code>Microsoft.EntityFrameworkCore</code>, <code>Microsoft.AspNetCore</code>, <code>*.Infrastructure</code> hay <code>*.Api</code> đều làm <code>Assert.False</code> thất bại ngay!</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>examples/orders-enterprise/generated/tests/ArchitectureTests.cs</code> (TST-05).</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 4.4 · THUẬT TOÁN 9 & 10</span><h3>Producer-Consumer Async <code>Channels</code> + Kahn's Topological Sort + <code>SHA-256</code></h3></div>
+          <div class="img-box" data-cap="Bài 4.4 · THUẬT TOÁN 9 & 10: Producer-Consumer Async Channels + Kahn's Topological Sort + SHA-256">
+            <img src="images/fig12_alg09_10_channels_kahn_sha256.png" alt="Producer-Consumer Async Channels + Kahn's Topological Sort + SHA-256" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>1) Đặt bánh ở quầy thu ngân nhận ngay giấy hẹn <code>202</code> (không đứng chờ nghẽn quầy), bếp phía sau lấy đơn từ hàng đợi làm từ từ.<br>2) Khi có nhiều dịch vụ phụ thuộc nhau, máy tự xếp thứ tự bật đúng và phát hiện ngay nếu có vòng lặp vô tận <code>A chờ B, B lại chờ A</code>.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Thuật toán 9 — Lock-Free Producer-Consumer (<code>System.Threading.Channels</code>):</strong> <code>POST /jobs</code> đẩy vào <code>Channel&lt;JobRequest&gt;</code> và trả <code>202 Accepted</code> + <code>Location: /api/v1/jobs/{jobId}</code>. <code>JobWorker</code> kế thừa <code>BackgroundService</code> dùng <code>await foreach (var job in queue.ReadAllAsync(stoppingToken))</code> ngủ không tốn CPU khi rỗng và dừng êm ái theo <code>ShutdownTimeout</code> (15s) + <code>CancellationToken</code>.<br><strong>Thuật toán 10 — Kahn's Topological Sort (<code>O(V + E)</code>):</strong> Tính bậc vào (<code>in_degree</code>) từng đỉnh phụ thuộc, lấy đỉnh <code>in_degree == 0</code> vào thứ tự khởi tạo; nếu cuối cùng số đỉnh xếp được <code>&lt; V</code> → chắc chắn có <strong>Cycle (vòng lặp phụ thuộc)</strong>! Kết hợp ép chuẩn xuống dòng LF <code>\n</code> cho mã băm SHA-256 đồng nhất mọi hệ điều hành.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>Infrastructure/Background/JobQueue.cs</code>, <code>JobWorker.cs</code>, <code>probes/composition.py</code> &amp; <code>probes/repeatability.py</code>.</p></div>
+          </div>
+        </article>
+    </section>
+    <section class="ep" id="ep5">
+      <div class="ep-head">
+        <span class="ep-pill">TẬP 5</span>
+        <h2>Hệ Thống Kiểm Chứng 5 Vòng, 65 Tiêu Chuẩn, Giới Hạn Thật & Cách Điều Phối AI</h2>
+      </div>
+      <div class="vid-card">
+        <div class="vid-top">
+          <div class="vid-lbl">🎙 Video VieNeu HD Tập 5 (2p44s) — 5 vòng kiểm chứng (<code>275/275</code>), <code>96.02%</code> coverage, <code>58 Done / 7 N/A</code>, 5 giới hạn Starter & Phương pháp Builder vs Auditor</div>
+          <a class="dl-mp4" href="videos/05_Kiem_Chung_5_Vong_65_Chuan_Gioi_Han_Va_Phuong_Phap_AI.mp4" download>⬇️ Tải MP4</a>
+        </div>
+        <div class="vid-features">
+          <span>✨ Phát sáng &amp; Highlight đúng phần đang giảng</span>
+          <span>🖱 Con trỏ di chuyển &amp; Click chuột trực quan</span>
+          <span>⚡ Quả cầu dữ liệu chạy dọc mũi tên luồng đi</span>
+          <span>🎙 Giọng studio VieNeu CUDA (Minh Quân · 48kHz)</span>
+        </div>
+        <video controls playsinline webkit-playsinline preload="metadata" poster="images/fig13_verifier_5_rings.png">
+          <source src="videos/05_Kiem_Chung_5_Vong_65_Chuan_Gioi_Han_Va_Phuong_Phap_AI.mp4" type="video/mp4" />
+          Trình duyệt không hỗ trợ phát video trực tiếp — hãy mở thẳng file videos/05_Kiem_Chung_5_Vong_65_Chuan_Gioi_Han_Va_Phuong_Phap_AI.mp4.
+        </video>
+      </div>
+      
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 5.1</span><h3>Phễu Kiểm Chứng 5 Vòng (<code>43 Checks</code> / <code>275/275 PASS</code>) & Thích Nghi Đa Máy</h3></div>
+          <div class="img-box" data-cap="Bài 5.1: Phễu Kiểm Chứng 5 Vòng (43 Checks / 275/275 PASS) & Thích Nghi Đa Máy">
+            <img src="images/fig13_verifier_5_rings.png" alt="Phễu Kiểm Chứng 5 Vòng (43 Checks / 275/275 PASS) & Thích Nghi Đa Máy" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Đội thanh tra độc lập chạy máy thật từ A đến Z: kiểm định dạng, chạy test, đóng thùng Docker chạy thật, bật ứng dụng gọi thử 29 tình huống khách hàng, tắt mở lại Database xem còn dữ liệu không, rồi soi ngược lên ổ cứng xem file bằng chứng có thật không.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Chống 'False Green' (Báo Đạt Giả):</strong><br>• <code>coverlet.runsettings</code> loại trừ <code>**/obj/**</code> và <code>GeneratedCodeAttribute</code> để không đếm nhầm ~280 dòng code compiler sinh ra (giúp coverage đo trung thực đạt <strong>96.02%</strong> trung bình!).<br>• <code>vulnerability-scan</code> kiểm tra chuỗi <code>NU1900</code> / lỗi mạng NuGet để Fail-Closed thay vì báo <code>PASS</code> giả khi offline.<br>• <code>pg-api</code> tự dò Postgres trên Windows/Linux/macOS Homebrew, thiếu local binary thì tự fallback sang container <code>postgres:17-alpine</code>.<br>• <code>audit-standard</code> xác minh <code>all-evidence-files-exist</code> trên đĩa.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>src/kmsforge/verifier.py</code> · <code>tests/test_v2_features.py</code> (44/44 unit tests).</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 5.2</span><h3>Dashboard Offline Zero-CDN & Kết Quả Thực Tế Trên 9 Dự Án Mẫu</h3></div>
+          <div class="img-box" data-cap="Bài 5.2: Dashboard Offline Zero-CDN & Kết Quả Thực Tế Trên 9 Dự Án Mẫu">
+            <img src="images/fig14_real_dashboard_evidence.png" alt="Dashboard Offline Zero-CDN & Kết Quả Thực Tế Trên 9 Dự Án Mẫu" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Một trang báo cáo duy nhất chạy không cần mạng Internet, giúp giám khảo nhìn trong 10 giây thấy ngay toàn bộ kết quả của 9 dự án mẫu và bấm lọc tìm kiếm tức thì.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Self-Contained Evidence Artifact:</strong> <code>report_renderer.py</code> tính động KPI số CVE lỗi và secret rò rỉ từ JSON thực tế (không hardcode <code>0</code>), vẽ biểu đồ thanh bằng <strong>inline SVG</strong> (0 CDN/external JS), hiển thị rõ các cột <code>Fmt (App/Tests)</code>, <code>Line/Branch Cov</code>, <code>Docker</code>, <code>CVEs</code>, <code>Secret Scan</code>, <code>Not Run</code>, <code>Std Done</code>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>src/kmsforge/report_renderer.py</code> → <code>reports/final/review-dashboard.html</code>.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 5.3</span><h3>65 Tiêu Chuẩn: <code>58 Done</code>, <code>7 N/A</code> & 5 Điểm Chuyển Tiếp <code>Starter → Production</code></h3></div>
+          <div class="img-box" data-cap="Bài 5.3: 65 Tiêu Chuẩn: 58 Done, 7 N/A & 5 Điểm Chuyển Tiếp Starter → Production">
+            <img src="images/fig15_65_standard_starter_vs_prod.png" alt="65 Tiêu Chuẩn: 58 Done, 7 N/A & 5 Điểm Chuyển Tiếp Starter → Production" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Thẳng thắn ghi rõ những gì đã làm ở mức khung khởi tạo (Starter), 7 dịch vụ hạ tầng ngoài chưa cần (N/A), và đặt sẵn các 'ổ cắm chuẩn' (interface) để lên hệ thống lớn chỉ cần rút đồ cũ cắm đồ xịn đúng 1 chỗ.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Interface-Driven Replaceability:</strong><br>• <code>SEC-01/02</code>: thay <code>ApiKeyAuthMiddleware</code> bằng <code>AddJwtBearer()</code> (OIDC/Entra ID).<br>• <code>SEC-06</code>: đổi <code>TenantResolutionMiddleware</code> đọc từ verified JWT claim qua chung <code>ITenantProvider</code>.<br>• <code>SEC-07</code>: thay <code>InMemoryAuditLogStore</code> bằng bảng EF Core sau chung <code>IAuditLogStore</code>.<br>• <code>API-10</code>: thay RAM cache bằng <strong>Redis</strong> cho triển khai multi-replica.<br>• <code>DAT-03</code> &amp; <code>OBS-05</code>: chuyển sang <code>dotnet ef migrations</code> + gắn OTLP exporter.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p>Mục <code>Scope &amp; Honesty Notes</code> tự động sinh ở cuối mọi <code>docs/compliance-report.md</code>.</p></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="l-head"><span class="l-code">Bài 5.4</span><h3>Phương Pháp Luận Điều Phối AI Qua 22 Bước (<code>ai-inputs/</code> & <code>handoffs/</code>)</h3></div>
+          <div class="img-box" data-cap="Bài 5.4: Phương Pháp Luận Điều Phối AI Qua 22 Bước (ai-inputs/ & handoffs/)">
+            <img src="images/fig16_ai_methodology_22_steps.png" alt="Phương Pháp Luận Điều Phối AI Qua 22 Bước (ai-inputs/ & handoffs/)" loading="lazy" />
+            <div class="img-bar"><span>Hình minh họa HD 1080p</span><span class="zoom">🔍 Bấm để phóng to</span></div>
+          </div>
+          <div class="tiers">
+            <div class="tier t1"><div class="t-lbl">🟢 Tầng 1 · Trực giác đời sống / Low-Code</div><p>Làm việc với AI theo đúng quy trình quản trị dự án: có Nội quy từ đầu, có Sổ bàn giao sau mỗi bước, có chạy thử thật như người dùng, và có một 'Thanh tra độc lập' chuyên đi tìm lỗi thay vì để người làm tự chấm.</p></div>
+            <div class="tier t2"><div class="t-lbl">🔵 Tầng 2 · Thuật toán &amp; Cơ chế Backend thật sự</div><p><strong>Builder vs Independent Adversarial Auditor Pattern:</strong> Tách biệt ngữ cảnh giữa agent xây dựng (<code>master-engineering-prompt.md</code>) và agent kiểm toán chỉ đọc (<code>auditor-prompt.md</code> chấm riêng <code>PRODUCT / PROCESS / HANDOVER</code>). Chính chu trình này kéo điểm tự đánh giá từ <strong>37/100</strong> lên <strong>91.5/100 (v1.0)</strong>, rồi phát hiện thêm <strong>4 lỗi P0 + 8 lỗi P1 + 8 lỗi biên</strong> ở Step 22 để hoàn thiện <strong>44/44 unit tests</strong>, <strong>275/275 checks</strong> và gói ZIP sạch <strong>479 files</strong>.</p></div>
+            <div class="tier t3"><div class="t-lbl">🟣 Tầng 3 · Vị trí trong bài nộp &amp; Cách áp dụng</div><p><code>ai-inputs/README.md</code> (6 file tiếng Anh sạch) + <code>handoffs/INDEX.md</code> (Steps 01–22).</p></div>
+          </div>
+        </article>
+    </section>
+
+      <section class="ep" id="quiz">
+        <div class="ep-head">
+          <span class="ep-pill">TỰ KIỂM TRA</span>
+          <h2>10 Câu Hỏi Kiểm Tra Độ Hiểu Sâu Về Luồng Chạy &amp; Thuật Toán</h2>
+        </div>
+        <p style="margin-top:0; color:var(--muted);">Hãy tự nhẩm trả lời trước rồi bấm vào từng câu để đối chiếu đáp án kỹ thuật chuẩn:</p>
+        
+<details class="q-card">
+  <summary>1. Khi gõ <code>/ship-backend choices.json tmp/demo</code> vào Claude Code, tuần tự tệp nào được đọc, lệnh CLI nào chạy, dừng ở 2 cổng nào và đầu ra là gì?</summary>
+  <div class="q-ans">Claude đọc <code>.claude/commands/ship-backend.md</code> + <code>CLAUDE.md</code> + <code>discover-requirements/SKILL.md</code> → chạy <code>python -m src.kmsforge from-choices</code> xuất <code>request.json</code> → <strong>DỪNG ở Gate 1 (<code>approve requirements</code>)</strong> → chạy <code>kmsforge plan</code> (đọc 21 packs, DAG + conflicts) → <strong>DỪNG ở Gate 2 (<code>approve architecture</code>)</strong> → chạy <code>kmsforge generate</code> (sinh toàn bộ dự án <code>.NET 10</code> chuẩn LF/SHA-256) → chạy <code>kmsforge verify</code> (5 vòng chạy thật) + <code>audit-standard</code> + <code>render-dashboard</code> xuất <code>review-dashboard.html</code>.</div>
+</details>
+<details class="q-card">
+  <summary>2. Khi một request <code>POST /api/v1/orders</code> bắn vào server <code>.NET 10</code> đang chạy thật, nó đi qua các lớp nào theo thứ tự và trả về gì?</summary>
+  <div class="q-ans">Request đi vào <code>Program.cs</code> qua 10 trạm Middleware (<code>CorrelationId</code> → <code>Diagnostics</code> → <code>SecurityHeaders</code> → <code>RequestLimits</code> → <code>ExceptionHandler</code> → <code>CORS</code> → <code>ApiKeyAuth</code> → <code>RateLimiter</code> → <code>TenantResolution</code> → <code>Idempotency</code>) → vào <code>OrderEndpoints.cs</code> gọi <code>OrderValidator.Validate()</code> (sai trả ngay <code>400 VALIDATION_ERROR</code> chuẩn RFC 9457) → xuống <code>OrderService.CreateAsync()</code> → xuống <code>SqliteOrderRepository</code> ghi SQLite + <code>AuditLogStore</code> → trả về <strong><code>HTTP 201 Created</code> + <code>ETag: "v1"</code> + <code>ApiEnvelope</code></strong>.</div>
+</details>
+<details class="q-card">
+  <summary>3. Tại sao trong <code>Program.cs</code>, <code>ApiKeyAuthMiddleware</code> bắt buộc phải đứng TRƯỚC <code>UseRateLimiter</code>, còn <code>TenantResolutionMiddleware</code> phải đứng TRƯỚC <code>IdempotencyMiddleware</code>?</summary>
+  <div class="q-ans">Vì <code>Auth</code> đứng trước <code>RateLimiter</code> để chặn request lạ (<code>401</code>) sớm và cấp <code>HttpContext.User</code> cho RateLimiter phân vùng theo đúng danh tính thật (<code>user:admin</code>/<code>user:reader</code>) thay vì tin header giả. Còn <code>Tenant</code> đứng trước <code>Idempotency</code> để composite key (<code>TenantId:Method:Path:Key</code>) tách riêng từng công ty, tránh 2 tenant dùng trùng <code>Idempotency-Key</code> trả nhầm dữ liệu của nhau.</div>
+</details>
+<details class="q-card">
+  <summary>4. Tại sao so sánh API key bằng dấu <code>==</code> thông thường lại nguy hiểm, và <code>FixedTimeEquals</code> giải quyết bằng thuật toán gì?</summary>
+  <div class="q-ans">Dấu <code>==</code> dừng sớm ngay byte đầu tiên bị sai → kẻ tấn công đo chênh lệch thời gian nano-giây (Timing Attack) để dò từng ký tự mật khẩu, giảm độ phức tạp từ hàm mũ <code>O(k^n)</code> xuống <code>O(k·n)</code>. <code>FixedTimeEquals</code> chạy vòng lặp <code>O(n)</code> tích lũy phép XOR (<code>diff |= a[i] ^ b[i]</code>) qua đủ toàn bộ <code>n</code> byte nên thời gian luôn hằng số.</div>
+</details>
+<details class="q-card">
+  <summary>5. Khi Alice và Bob gửi 2 request <code>PUT</code> cùng mang <code>ETag "v1"</code> vào đúng cùng 1 mili-giây trên SQLite/PostgreSQL, làm sao hệ thống tránh lỗi 'Lost Update' và không văng lỗi 500?</summary>
+  <div class="q-ans">Cột <code>Version</code> được gắn <code>.IsConcurrencyToken()</code> trong EF Core nên SQL chạy atomic <code>UPDATE ... SET Version=2 WHERE Id=@id AND Version=1</code>. Request đến sau cập nhật 0 dòng → EF ném <code>DbUpdateConcurrencyException</code> → Repository đổi thành <code>ConcurrencyConflictException</code> → API trả <code>412 PRECONDITION_FAILED</code> chuẩn RFC 9457.</div>
+</details>
+<details class="q-card">
+  <summary>6. Tại sao lúc đầu Circuit Breaker trong <code>ResilientExternalGatewayClient</code> không bao giờ mở cầu dao?</summary>
+  <div class="q-ans">Vì <code>AddHttpClient<T>()</code> đăng ký vòng đời <strong>Transient</strong> (tạo mới ở mỗi request) nên biến đếm <code>_consecutiveFailures</code> bị reset về 0 mỗi lần gọi. Tách state ra class <code>ExternalGatewayCircuitState</code> đăng ký <strong>Singleton</strong> với <code>lock</code> đa luồng đã khắc phục triệt để.</div>
+</details>
+<details class="q-card">
+  <summary>7. Tại sao <code>ArchitectureTests.cs</code> cần dùng thuật toán duyệt sâu đệ quy DFS (<code>ExpandTypeGraph</code>) thay vì chỉ kiểm tra kiểu trả về bề mặt?</summary>
+  <div class="q-ans">Vì 1 hàm trong <code>Application</code> có thể trả về <code>Task<List<DbContext>></code> có vỏ ngoài là <code>System.Threading.Tasks.Task</code> (hợp lệ!). DFS đệ quy bóc sạch mọi <code>GetGenericArguments()</code> và <code>GetElementType()</code> nên tóm gọn cả những vi phạm ẩn sâu trong kiểu generic.</div>
+</details>
+<details class="q-card">
+  <summary>8. Vì sao <code>IdempotencyMiddleware</code> chỉ được cache response có <code>StatusCode < 400</code> và phải có cơ chế Bounded FIFO Eviction (tối đa 1.000 mục)?</summary>
+  <div class="q-ans">Không cache <code>4xx</code>/<code>5xx</code> để tránh đóng băng lỗi tạm thời (vd khách nhập sai 400 rồi sửa lại vẫn ăn 400 cũ mãi). Và giới hạn 1.000 mục kết hợp <code>ConcurrentQueue</code> FIFO đẩy mục cũ nhất ra để tránh rò rỉ bộ nhớ OOM khi chạy lâu dài.</div>
+</details>
+<details class="q-card">
+  <summary>9. Nếu đang code thêm tính năng Day-2 trên dự án vừa sinh, có được chạy lại <code>/ship-backend</code> (<code>generate</code>) đè lên thư mục đó không?</summary>
+  <div class="q-ans">KHÔNG! Vì <code>generate</code> hiện ghi đè các file khung (<code>Program.cs</code>, <code>AppDbContext.cs</code>, <code>OrderService.cs</code>...) nên sẽ làm mất code Day-2 đã sửa. Cách đúng: phát triển tiếp trực tiếp trên khung sạch rồi chỉ chạy <code>dotnet test</code> + <code>kmsforge verify</code> (chỉ kiểm tra, không ghi đè).</div>
+</details>
+<details class="q-card">
+  <summary>10. Thuật toán Kahn trong bộ engine làm gì?</summary>
+  <div class="q-ans">Sắp xếp tô-pô (<code>O(V + E)</code>) theo bậc vào (<code>in_degree</code>) để tìm đúng thứ tự phụ thuộc/khởi động và phát hiện ngay vòng lặp phụ thuộc (Cycle: <code>A → B → A</code>) trước khi sinh code hoặc chạy smoke đa dịch vụ.</div>
+</details>
+      </section>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lb">
+    <img id="lb-img" src="" alt="" />
+    <span id="lb-cap"></span>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-btn');
+      if (localStorage.getItem('kit_dark') === '1') document.body.classList.add('dark');
+      btn.addEventListener('click', () => {
+        const d = document.body.classList.toggle('dark');
+        localStorage.setItem('kit_dark', d ? '1' : '0');
+      });
+      const lb = document.getElementById('lb');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      document.querySelectorAll('.img-box').forEach(b => {
+        b.addEventListener('click', () => {
+          lbImg.src = b.querySelector('img').src;
+          lbCap.textContent = b.dataset.cap + ' (Bấm bất kỳ đâu hoặc Esc để đóng)';
+          lb.classList.add('open');
+        });
+      });
+      lb.addEventListener('click', () => lb.classList.remove('open'));
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>
